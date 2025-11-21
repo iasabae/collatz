@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collatz Conjecture - Minecraft Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="minecraft-title">Collatz Conjecture</h1>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="startNumber">Start Number:</label>
+                <input type="number" id="startNumber" min="1" value="10" class="minecraft-input">
+            </div>
+            <div class="input-group">
+                <label for="speedControl">Speed:</label>
+                <input type="range" id="speedControl" min="1" max="100" value="10" class="minecraft-range">
+            </div>
+            <button id="startBtn" class="minecraft-btn">Start Simulation</button>
+            <button id="stopBtn" class="minecraft-btn" style="background-color: #ff6b6b;">Stop</button>
+            <button id="settingsBtn" class="minecraft-btn" style="background-color: #909090;">Settings</button>
+        </div>
+
+        <div class="stats">
+            <p>Steps: <span id="stepCount">0</span></p>
+            <p>Max Value: <span id="maxValue">0</span></p>
+        </div>
+
+        <div id="canvas-container">
+            <canvas id="simulationCanvas"></canvas>
+        </div>
+
+        <div id="overview-container"
+            style="display: none; width: 100%; max-width: 1200px; margin: 20px auto; background: rgba(0,0,0,0.5); border: 2px solid #fff; padding: 10px; box-sizing: border-box;">
+            <h2
+                style="color: white; font-family: 'Press Start 2P', monospace; font-size: 16px; margin-bottom: 10px; text-align: center;">
+                Path Overview</h2>
+            <canvas id="overviewCanvas" height="300"></canvas>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal"
+        style="display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+        <div class="modal-content container"
+            style="background-color: #333; border: 4px solid #fff; width: 80%; max-width: 500px;">
+            <h2 class="minecraft-title" style="font-size: 1.5rem; margin-bottom: 20px;">Rule Settings</h2>
+
+            <div class="setting-group" style="margin-bottom: 15px;">
+                <h3 style="color: #ffd700; font-size: 1rem; margin-bottom: 10px;">Odd Number Rule (an + b)</h3>
+                <div class="input-group" style="justify-content: center;">
+                    <label>Multiplier (a):</label>
+                    <input type="number" id="ruleMultiplier" value="3" class="minecraft-input" style="width: 80px;">
+                </div>
+                <div class="input-group" style="justify-content: center; margin-top: 10px;">
+                    <label>Adder (b):</label>
+                    <input type="number" id="ruleAdder" value="1" class="minecraft-input" style="width: 80px;">
+                </div>
+            </div>
+
+            <div class="setting-group" style="margin-bottom: 20px;">
+                <h3 style="color: #a0d8ef; font-size: 1rem; margin-bottom: 10px;">Even Number Rule (n / d)</h3>
+                <div class="input-group" style="justify-content: center;">
+                    <label>Divisor (d):</label>
+                    <input type="number" id="ruleDivisor" value="2" class="minecraft-input" style="width: 80px;">
+                </div>
+            </div>
+
+            <button id="closeSettingsBtn" class="minecraft-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

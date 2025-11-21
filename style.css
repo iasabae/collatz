@@ -1,0 +1,145 @@
+:root {
+    --mc-bg-color: #76b900;
+    /* Grass green-ish */
+    --mc-sky-color: #a0d8ef;
+    /* Sky blue */
+    --mc-dirt-color: #795548;
+    --mc-stone-color: #757575;
+    --mc-text-color: #ffffff;
+    --mc-btn-bg: #d0d0d0;
+    --mc-btn-border: #505050;
+    --mc-btn-shadow: #303030;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--mc-sky-color);
+    background-image:
+        linear-gradient(to bottom, var(--mc-sky-color) 0%, #ffffff 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.minecraft-title {
+    color: #ffffff;
+    text-shadow: 4px 4px 0px #3f3f3f;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.minecraft-input {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 2px solid #a0a0a0;
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    padding: 10px;
+    font-size: 1rem;
+    width: 150px;
+    outline: none;
+}
+
+.minecraft-input:focus {
+    border-color: #ffffff;
+}
+
+.minecraft-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 10px;
+    background: #505050;
+    outline: none;
+    border: 2px solid #a0a0a0;
+}
+
+.minecraft-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #d0d0d0;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+}
+
+.minecraft-btn {
+    background-color: var(--mc-btn-bg);
+    border: 4px solid var(--mc-btn-border);
+    border-right-color: var(--mc-btn-shadow);
+    border-bottom-color: var(--mc-btn-shadow);
+    border-left-color: #ffffff;
+    border-top-color: #ffffff;
+    color: #333;
+    font-family: 'Press Start 2P', cursive;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.minecraft-btn:active {
+    transform: translate(2px, 2px);
+    border-left-color: var(--mc-btn-shadow);
+    border-top-color: var(--mc-btn-shadow);
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+    font-size: 0.8rem;
+}
+
+#canvas-container {
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 4px solid #333;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 600px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
